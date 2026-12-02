@@ -14,7 +14,6 @@ import net.minecraft.world.level.material.Fluids;
 
 import java.io.Serializable;
 import java.util.*;
-import java.util.stream.Collectors;
 
 public class FluidAmountMapDataComponent implements Serializable {
 
@@ -52,7 +51,7 @@ public class FluidAmountMapDataComponent implements Serializable {
     public static FluidAmountMapDataComponent create(final List<FluidStack> fluidStacks) {
         if (fluidStacks.isEmpty()) throw new IllegalArgumentException("List<FluidStack> Cannot be empty");
 
-        return new FluidAmountMapDataComponent(fluidStacks.stream().collect(Collectors.toMap(FluidStack::getFluid, FluidStack::getAmount)));
+        return new FluidAmountMapDataComponent(fluidStacks.stream().map(FluidStack::getFluid).toList(), fluidStacks.stream().map(FluidStack::getAmount).toList());
     }
     public static FluidAmountMapDataComponent emptyWithSize(int size) {
         List<Fluid> fluids = NonNullList.withSize(size, Fluids.EMPTY);
@@ -113,6 +112,6 @@ public class FluidAmountMapDataComponent implements Serializable {
 
     @Override
     public int hashCode() {
-        return super.hashCode();
+        return Objects.hash(this.fluids, this.amounts);
     }
 }

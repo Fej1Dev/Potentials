@@ -48,7 +48,7 @@ public class FluidEntityHolder implements NoProviderEntityCapabilityHolder<Unive
                 entityType.get(), (entity, ctx) -> {
                     if (entity instanceof FluidProvider.ENTITY provider) {
                         UniversalFluidStorage fluidTank = provider.getFluidTank(ctx);
-                        return fluidTank == null ? null : new NeoForgeFluidStorage(fluidTank);
+                        return fluidTank == null ? null : NeoForgeFluidStorage.of(fluidTank);
                     }
                     return null;
                 }));

@@ -3,6 +3,7 @@ package com.fej1fun.potentials.neoforge.fluid;
 import com.fej1fun.potentials.fluid.FluidSnapshots;
 import com.fej1fun.potentials.fluid.UniversalFluidStorage;
 import com.fej1fun.potentials.neoforge.utils.DeferredJournal;
+import com.google.common.collect.MapMaker;
 import dev.architectury.fluid.FluidStack;
 import dev.architectury.hooks.fluid.neoforge.FluidStackHooksForge;
 import net.neoforged.neoforge.transfer.ResourceHandler;
@@ -12,8 +13,10 @@ import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
+import java.util.Map;
 
 public class NeoForgeFluidStorage extends SnapshotJournal<List<FluidStack>> implements ResourceHandler<FluidResource> {
+    private static final Map<UniversalFluidStorage, NeoForgeFluidStorage> WRAPPERS = new MapMaker().weakKeys().weakValues().makeMap();
 
     private final UniversalFluidStorage storage;
     private final DeferredJournal deferredJournal;
@@ -21,6 +24,10 @@ public class NeoForgeFluidStorage extends SnapshotJournal<List<FluidStack>> impl
     public NeoForgeFluidStorage(@NotNull final UniversalFluidStorage storage) {
         this.storage = storage;
         this.deferredJournal = DeferredJournal.of(storage);
+    }
+
+    public static NeoForgeFluidStorage of(@NotNull UniversalFluidStorage storage) {
+        return WRAPPERS.computeIfAbsent(storage, NeoForgeFluidStorage::new);
     }
 
     @Override
