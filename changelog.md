@@ -2,3 +2,4 @@
 
 ## Fixes
 - Fix crash with multiple tanks on an item
+- Fix transfer cancellation failure on neoforge in certain condition

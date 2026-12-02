@@ -2,12 +2,16 @@ package com.fej1fun.potentials.neoforge.energy;
 
 import com.fej1fun.potentials.energy.UniversalEnergyStorage;
 import com.fej1fun.potentials.neoforge.utils.DeferredJournal;
+import com.google.common.collect.MapMaker;
 import net.neoforged.neoforge.transfer.energy.EnergyHandler;
 import net.neoforged.neoforge.transfer.transaction.SnapshotJournal;
 import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 import org.jetbrains.annotations.NotNull;
 
+import java.util.Map;
+
 public class NeoForgeEnergyStorage implements EnergyHandler {
+    private static final Map<UniversalEnergyStorage, NeoForgeEnergyStorage> WRAPPERS = new MapMaker().weakKeys().weakValues().makeMap();
     private final SnapshotJournal<Integer> snapshotJournal = new SnapshotJournal<>() {
         @Override
         protected Integer createSnapshot() {
@@ -26,6 +30,10 @@ public class NeoForgeEnergyStorage implements EnergyHandler {
     public NeoForgeEnergyStorage(@NotNull UniversalEnergyStorage storage) {
         this.storage = storage;
         this.deferredJournal = DeferredJournal.of(storage);
+    }
+
+    public static NeoForgeEnergyStorage of(@NotNull UniversalEnergyStorage storage) {
+        return WRAPPERS.computeIfAbsent(storage, NeoForgeEnergyStorage::new);
     }
 
     @Override
