@@ -63,11 +63,11 @@ public class FluidBlockHolder implements NoProviderBlockCapabilityHolder<Univers
                 event.registerBlock(Capabilities.Fluid.BLOCK, (level, pos, state, blockEntity, direction) -> {
                     if (blockEntity instanceof FluidProvider.BLOCK fluidBlock) {
                         UniversalFluidStorage fluid = fluidBlock.getFluidTank(direction);
-                        return fluid == null ? null : new NeoForgeFluidStorage(fluid);
+                        return fluid == null ? null : NeoForgeFluidStorage.of(fluid);
                     }
                     if (state.getBlock() instanceof FluidProvider.BLOCK fluidBlock) {
                         UniversalFluidStorage fluid = fluidBlock.getFluidTank(direction);
-                        return fluid == null ? null : new NeoForgeFluidStorage(fluid);
+                        return fluid == null ? null : NeoForgeFluidStorage.of(fluid);
                     }
                     return null;
                 }, block.get()));
@@ -76,7 +76,7 @@ public class FluidBlockHolder implements NoProviderBlockCapabilityHolder<Univers
                 event.registerBlockEntity(Capabilities.Fluid.BLOCK, type.get(), (blockEntity, direction) -> {
                     if (blockEntity instanceof FluidProvider.BLOCK fluidBlock) {
                         UniversalFluidStorage fluid = fluidBlock.getFluidTank(direction);
-                        return fluid == null ? null : new NeoForgeFluidStorage(fluid);
+                        return fluid == null ? null : NeoForgeFluidStorage.of(fluid);
                     }
                     return null;
                 }));

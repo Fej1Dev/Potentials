@@ -62,11 +62,11 @@ public class EnergyBlockHolder implements NoProviderBlockCapabilityHolder<Univer
                 event.registerBlock(Capabilities.Energy.BLOCK, (level, pos, state, blockEntity, direction) -> {
                     if (blockEntity instanceof EnergyProvider.BLOCK energyBlock) {
                             UniversalEnergyStorage energy = energyBlock.getEnergy(direction);
-                            return energy == null ? null : new NeoForgeEnergyStorage(energy);
+                            return energy == null ? null : NeoForgeEnergyStorage.of(energy);
                     }
                     if (state.getBlock() instanceof EnergyProvider.BLOCK energyBlock) {
                         UniversalEnergyStorage energy = energyBlock.getEnergy(direction);
-                        return energy == null ? null : new NeoForgeEnergyStorage(energy);
+                        return energy == null ? null : NeoForgeEnergyStorage.of(energy);
                     }
                     return null;
                 }, block.get()));
@@ -74,7 +74,7 @@ public class EnergyBlockHolder implements NoProviderBlockCapabilityHolder<Univer
                 event.registerBlockEntity(Capabilities.Energy.BLOCK, type.get(), ((blockEntity, direction) -> {
                     if (blockEntity instanceof EnergyProvider.BLOCK energyBlock) {
                         UniversalEnergyStorage energy = energyBlock.getEnergy(direction);
-                        return energy == null ? null : new NeoForgeEnergyStorage(energy);
+                        return energy == null ? null : NeoForgeEnergyStorage.of(energy);
                     }
                     return null;
                 })));

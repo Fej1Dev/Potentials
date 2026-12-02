@@ -48,7 +48,7 @@ public class EnergyEntityHolder implements NoProviderEntityCapabilityHolder<Univ
                 entityType.get(), (entity, ctx) -> {
             if (entity instanceof EnergyProvider.ENTITY provider) {
                 UniversalEnergyStorage energy = provider.getEnergy(ctx);
-                return energy == null ? null : new NeoForgeEnergyStorage(energy);
+                return energy == null ? null : NeoForgeEnergyStorage.of(energy);
             }
             return null;
         }));
