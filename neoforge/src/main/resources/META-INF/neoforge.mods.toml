@@ -14,20 +14,20 @@ iconFile = "assets/potentials/icon.png"
 [[dependencies.potentials]]
 modId = "neoforge"
 type = "required"
-versionRange = "[26.3.0.39-beta,)"
+versionRange = "[26.4.0.21-beta,)"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.potentials]]
 modId = "minecraft"
 type = "required"
-versionRange = "[26.3,)"
+versionRange = "[26.4,)"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.potentials]]
 modId = "architectury"
 type = "required"
-versionRange = "[22.0.3,)"
+versionRange = "[23.1.2,)"
 ordering = "AFTER"
 side = "BOTH"
