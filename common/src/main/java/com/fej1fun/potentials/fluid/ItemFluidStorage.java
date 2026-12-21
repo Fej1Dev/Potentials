@@ -83,8 +83,8 @@ public class ItemFluidStorage implements UniversalFluidItemStorage {
         for (int i = 0; i < getTanks(); i++) {
             if (!isFluidValid(i, stack)) continue;
             if (!(getFluidInTank(i).getFluid() == stack.getFluid() || getFluidInTank(i).isEmpty())) continue;
-            if (getFluidValueInTank(i) >= this.maxAmount) continue;
-            filled = Math.clamp(Math.min(this.maxFill, stack.getAmount()), 0L, this.maxAmount - getFluidValueInTank(i));
+            if (getFluidValueInTank(i) >= getTankCapacity(i)) continue;
+            filled = Math.clamp(Math.min(this.maxFill, stack.getAmount()), 0L, getTankCapacity(i) - getFluidValueInTank(i));
             if (!simulate)
                 setFluidInTank(i, stack.copyWithAmount(getFluidValueInTank(i) + filled));
 

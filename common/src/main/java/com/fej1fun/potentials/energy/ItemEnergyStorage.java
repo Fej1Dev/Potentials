@@ -36,7 +36,7 @@ public class ItemEnergyStorage extends BaseEnergyStorage {
     public int insert(int amount, boolean simulate) {
         if (!canInsertEnergy()) return 0;
 
-        int toReceive = Math.clamp(this.capacity - getEnergy(), 0, Math.min(this.maxReceive, amount));
+        int toReceive = Math.clamp(getMaxEnergy() - getEnergy(), 0, Math.min(this.maxReceive, amount));
         if (!simulate)
             setEnergyStored(getEnergy() + toReceive);
 
@@ -56,7 +56,7 @@ public class ItemEnergyStorage extends BaseEnergyStorage {
 
     @Override
     public int insertWithoutLimits(int amount, boolean simulate) {
-        int toReceive = Math.clamp(this.capacity - getEnergy(), 0, amount);
+        int toReceive = Math.clamp(getMaxEnergy() - getEnergy(), 0, amount);
         if (!simulate)
             setEnergyStored(getEnergy() + toReceive);
 

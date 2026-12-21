@@ -37,7 +37,7 @@ public class BaseEnergyStorage implements UniversalEnergyStorage {
         if (amount < 0) return extract(-amount, simulate);
         if (!canInsertEnergy()) return 0;
 
-        int toReceive = Math.clamp(this.capacity - getEnergy(), 0, Math.min(this.maxReceive, amount));
+        int toReceive = Math.clamp(getMaxEnergy() - getEnergy(), 0, Math.min(this.maxReceive, amount));
         if (!simulate)
             setEnergyStored(getEnergy() + toReceive);
 
@@ -57,7 +57,7 @@ public class BaseEnergyStorage implements UniversalEnergyStorage {
     }
 
     public int insertWithoutLimits(int amount, boolean simulate) {
-        int toReceive = Math.clamp(this.capacity - getEnergy(), 0, amount);
+        int toReceive = Math.clamp(getMaxEnergy() - getEnergy(), 0, amount);
         if (!simulate)
             setEnergyStored(getEnergy() + toReceive);
 
