@@ -17,4 +17,8 @@ public interface UniversalFluidStorage extends Iterable<FluidStack> {
     default boolean deferUntilCommit() {
         return false;
     }
+
+    default void onChange() {
+
+    }
 }

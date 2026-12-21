@@ -80,4 +80,9 @@ public class FabricEnergyStorage extends SnapshotParticipant<Integer> implements
         this.universalEnergyStorage.setEnergyStored(integer);
     }
 
+    @Override
+    protected void onFinalCommit() {
+        this.universalEnergyStorage.onChange();
+    }
+
 }

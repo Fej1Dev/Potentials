@@ -22,6 +22,11 @@ public class NeoForgeEnergyStorage implements EnergyHandler {
         protected void revertToSnapshot(Integer snapshot) {
             storage.setEnergyStored(snapshot);
         }
+
+        @Override
+        protected void onRootCommit(Integer originalState) {
+            storage.onChange();
+        }
     };
     private final DeferredJournal deferredJournal;
 

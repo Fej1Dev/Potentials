@@ -81,4 +81,9 @@ public class FabricFluidStorage extends SnapshotParticipant<List<FluidStack>> im
     protected void readSnapshot(List<FluidStack> snapshot) {
         FluidSnapshots.restore(fluidStorage, snapshot);
     }
+
+    @Override
+    protected void onFinalCommit() {
+        fluidStorage.onChange();
+    }
 }

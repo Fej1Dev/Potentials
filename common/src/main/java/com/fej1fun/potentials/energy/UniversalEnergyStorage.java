@@ -14,4 +14,8 @@ public interface UniversalEnergyStorage {
     default boolean deferUntilCommit() {
         return false;
     }
+
+    default void onChange() {
+
+    }
 }

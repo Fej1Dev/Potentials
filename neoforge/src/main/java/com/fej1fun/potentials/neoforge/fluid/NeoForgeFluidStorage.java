@@ -105,4 +105,9 @@ public class NeoForgeFluidStorage extends SnapshotJournal<List<FluidStack>> impl
     protected void revertToSnapshot(List<FluidStack> snapshot) {
         FluidSnapshots.restore(storage, snapshot);
     }
+
+    @Override
+    protected void onRootCommit(List<FluidStack> originalState) {
+        storage.onChange();
+    }
 }
