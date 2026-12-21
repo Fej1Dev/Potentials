@@ -1,5 +1,4 @@
-# 0.11.2 changelog
+# 0.11.3 changelog
 
 ## Fixes
-- Fix crash with multiple tanks on an item
-- Fix transfer cancellation failure on neoforge in certain condition
+- Fix energy loss when inserting multiple times in one transaction

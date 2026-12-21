@@ -60,7 +60,8 @@ public class NeoForgeEnergyStorage implements EnergyHandler {
         int amount = storage.insert(toReceive, true);
         if (amount > 0 && !simulate) {
             if (storage.deferUntilCommit()) {
-                int deferred = (int) Math.max(Math.min(amount, storage.getMaxEnergy() - storage.getEnergy() - deferredJournal.getPending(null, false)), 0);
+                long pending = deferredJournal.getPending(null, false);
+                int deferred = (int) Math.max(Math.min(storage.insert((int) Math.min(toReceive + pending, Integer.MAX_VALUE), true) - pending, storage.getMaxEnergy() - storage.getEnergy() - pending), 0);
                 if (deferred > 0)
                     deferredJournal.defer(transactionContext, null, false, deferred, () -> storage.insert(deferred, false));
                 return deferred;

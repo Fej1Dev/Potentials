@@ -20,7 +20,7 @@ public class FabricEnergyStorage extends SnapshotParticipant<Integer> implements
     public long insert(long amount, TransactionContext transaction){
         if (universalEnergyStorage.deferUntilCommit()) {
             long pending = this.deferredParticipant.getPending(null, false);
-            int inserted = (int) Math.max(Math.min(universalEnergyStorage.insert((int) Math.min(amount, Integer.MAX_VALUE), true), universalEnergyStorage.getMaxEnergy() - universalEnergyStorage.getEnergy() - pending), 0);
+            int inserted = (int) Math.max(Math.min(universalEnergyStorage.insert((int) Math.min(Math.min(amount, Integer.MAX_VALUE) + pending, Integer.MAX_VALUE), true) - pending, universalEnergyStorage.getMaxEnergy() - universalEnergyStorage.getEnergy() - pending), 0);
             if (inserted > 0)
                 this.deferredParticipant.defer(transaction, null, false, inserted, () -> universalEnergyStorage.insert(inserted, false));
             return inserted;
