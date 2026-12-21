@@ -76,7 +76,7 @@ public class BaseFluidStorage implements UniversalFluidStorage {
             if (fluidStacks.get(i).getAmount()>=getTankCapacity(i)) continue;
             filled = Math.clamp(getTankCapacity(i) - getFluidValueInTank(i), 0L, Math.min(this.maxFill, stack.getAmount()));
             if (!simulate)
-                fluidStacks.set(i, stack.copyWithAmount(getFluidValueInTank(i) + filled));
+                setFluidInTank(i, stack.copyWithAmount(getFluidValueInTank(i) + filled));
 
             break;
         }
@@ -107,7 +107,7 @@ public class BaseFluidStorage implements UniversalFluidStorage {
             if (fluidStacks.get(i).getAmount()>=getTankCapacity(i)) continue;
             filled = Math.clamp(getTankCapacity(i) - getFluidValueInTank(i), 0L, stack.getAmount());
             if (!simulate)
-                fluidStacks.set(i, stack.copyWithAmount(getFluidValueInTank(i) + filled));
+                setFluidInTank(i, stack.copyWithAmount(getFluidValueInTank(i) + filled));
 
             break;
         }
