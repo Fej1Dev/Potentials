@@ -2,18 +2,26 @@ package com.fej1fun.potentials.fabric.energy;
 
 import com.fej1fun.potentials.energy.UniversalEnergyStorage;
 import com.fej1fun.potentials.fabric.utils.DeferredParticipant;
+import com.google.common.collect.MapMaker;
 import net.fabricmc.fabric.api.transfer.v1.transaction.TransactionContext;
 import net.fabricmc.fabric.api.transfer.v1.transaction.base.SnapshotParticipant;
 import org.jetbrains.annotations.NotNull;
 import team.reborn.energy.api.EnergyStorage;
 
+import java.util.Map;
+
 public class FabricEnergyStorage extends SnapshotParticipant<Integer> implements EnergyStorage {
+    private static final Map<UniversalEnergyStorage, FabricEnergyStorage> WRAPPERS = new MapMaker().weakKeys().weakValues().makeMap();
     final UniversalEnergyStorage universalEnergyStorage;
     private final DeferredParticipant deferredParticipant;
 
     public FabricEnergyStorage(@NotNull UniversalEnergyStorage universalEnergyStorage) {
         this.universalEnergyStorage = universalEnergyStorage;
         this.deferredParticipant = DeferredParticipant.of(universalEnergyStorage);
+    }
+
+    public static FabricEnergyStorage of(@NotNull UniversalEnergyStorage universalEnergyStorage) {
+        return WRAPPERS.computeIfAbsent(universalEnergyStorage, FabricEnergyStorage::new);
     }
 
     @Override

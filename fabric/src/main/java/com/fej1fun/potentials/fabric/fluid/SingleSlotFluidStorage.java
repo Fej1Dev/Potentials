@@ -74,6 +74,11 @@ public class SingleSlotFluidStorage extends SnapshotParticipant<List<FluidStack>
     }
 
     @Override
+    public void updateSnapshots(TransactionContext transaction) {
+        FabricFluidStorage.of(fluidStorage).updateSnapshots(transaction);
+    }
+
+    @Override
     protected List<FluidStack> createSnapshot() {
         return FluidSnapshots.take(fluidStorage);
     }

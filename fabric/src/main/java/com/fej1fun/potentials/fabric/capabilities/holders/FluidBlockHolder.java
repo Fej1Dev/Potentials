@@ -52,11 +52,11 @@ public class FluidBlockHolder implements NoProviderBlockCapabilityHolder<Univers
         blockApiLookup.registerForBlocks((level, pos, state, blockEntity, direction) -> {
             if (blockEntity instanceof FluidProvider.BLOCK fluidBlock) {
                 UniversalFluidStorage fluid = fluidBlock.getFluidTank(direction);
-                return fluid == null ? null : new FabricFluidStorage(fluid);
+                return fluid == null ? null : FabricFluidStorage.of(fluid);
             }
             if (state.getBlock() instanceof FluidProvider.BLOCK fluidBlock) {
                 UniversalFluidStorage fluid = fluidBlock.getFluidTank(direction);
-                return fluid == null ? null : new FabricFluidStorage(fluid);
+                return fluid == null ? null : FabricFluidStorage.of(fluid);
             }
             return null;
         }, block.get());
@@ -67,7 +67,7 @@ public class FluidBlockHolder implements NoProviderBlockCapabilityHolder<Univers
         blockApiLookup.registerForBlockEntity((blockEntity, direction) -> {
             if (blockEntity instanceof FluidProvider.BLOCK fluidBlock) {
                 UniversalFluidStorage fluid = fluidBlock.getFluidTank(direction);
-                return fluid == null ? null : new FabricFluidStorage(fluid);
+                return fluid == null ? null : FabricFluidStorage.of(fluid);
             }
             return null;
         }, blockEntityType.get());

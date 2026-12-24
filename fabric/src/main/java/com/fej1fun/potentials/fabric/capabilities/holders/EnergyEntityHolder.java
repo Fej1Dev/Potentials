@@ -38,7 +38,7 @@ public class EnergyEntityHolder implements NoProviderEntityCapabilityHolder<Univ
         entityApiLookup.registerForType((entity1, direction) -> {
             if (entity1 instanceof EnergyProvider.ENTITY provider) {
                 UniversalEnergyStorage energy = provider.getEnergy(direction);
-                return energy == null ? null : new FabricEnergyStorage(energy);
+                return energy == null ? null : FabricEnergyStorage.of(energy);
             }
             return null;
         }, entity.get());

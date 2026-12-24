@@ -50,11 +50,11 @@ public class EnergyBlockHolder implements NoProviderBlockCapabilityHolder<Univer
         blockApiLookup.registerForBlocks((level, blockPos, state, blockEntity,direction) -> {
             if (blockEntity instanceof EnergyProvider.BLOCK energyBlock) {
                 UniversalEnergyStorage energy = energyBlock.getEnergy(direction);
-                return energy == null ? null : new FabricEnergyStorage(energy);
+                return energy == null ? null : FabricEnergyStorage.of(energy);
             }
             if (state.getBlock() instanceof EnergyProvider.BLOCK energyBlock) {
                 UniversalEnergyStorage energy = energyBlock.getEnergy(direction);
-                return energy == null ? null : new FabricEnergyStorage(energy);
+                return energy == null ? null : FabricEnergyStorage.of(energy);
             }
             return null;
         }, block.get());
@@ -65,7 +65,7 @@ public class EnergyBlockHolder implements NoProviderBlockCapabilityHolder<Univer
         blockApiLookup.registerForBlockEntity((blockEntity, direction) -> {
             if (blockEntity instanceof EnergyProvider.BLOCK energyBlock) {
                 UniversalEnergyStorage energy = energyBlock.getEnergy(direction);
-                return energy == null ? null : new FabricEnergyStorage(energy);
+                return energy == null ? null : FabricEnergyStorage.of(energy);
             }
             return null;
         }, blockEntityType.get());

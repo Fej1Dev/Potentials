@@ -3,6 +3,7 @@ package com.fej1fun.potentials.fabric.fluid;
 import com.fej1fun.potentials.fabric.utils.DeferredParticipant;
 import com.fej1fun.potentials.fluid.FluidSnapshots;
 import com.fej1fun.potentials.fluid.UniversalFluidStorage;
+import com.google.common.collect.MapMaker;
 import dev.architectury.fluid.FluidStack;
 import dev.architectury.hooks.fluid.fabric.FluidStackHooksFabric;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
@@ -15,14 +16,20 @@ import net.fabricmc.fabric.api.transfer.v1.transaction.base.SnapshotParticipant;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Map;
 
 public class FabricFluidStorage extends SnapshotParticipant<List<FluidStack>> implements SlottedStorage<FluidVariant> {
+    private static final Map<UniversalFluidStorage, FabricFluidStorage> WRAPPERS = new MapMaker().weakKeys().weakValues().makeMap();
     private final UniversalFluidStorage fluidStorage;
     private final DeferredParticipant deferredParticipant;
 
     public FabricFluidStorage(UniversalFluidStorage fluidStorage) {
         this.fluidStorage = fluidStorage;
         this.deferredParticipant = DeferredParticipant.of(fluidStorage);
+    }
+
+    public static FabricFluidStorage of(UniversalFluidStorage fluidStorage) {
+        return WRAPPERS.computeIfAbsent(fluidStorage, FabricFluidStorage::new);
     }
 
     @Override

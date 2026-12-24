@@ -23,13 +23,13 @@ public class FabricTransactionHelper {
     public static @Nullable UniversalFluidStorage wrap(@Nullable UniversalFluidStorage storage) {
         if (storage == null || storage instanceof UniversalFluidVariantStorage || Transaction.getLifecycle() != Transaction.Lifecycle.OPEN)
             return storage;
-        return new UniversalFluidVariantStorage(new FabricFluidStorage(storage));
+        return new UniversalFluidVariantStorage(FabricFluidStorage.of(storage));
     }
 
     public static @Nullable UniversalEnergyStorage wrap(@Nullable UniversalEnergyStorage storage) {
         if (storage == null || storage instanceof UniversalEnergyWrapper || Transaction.getLifecycle() != Transaction.Lifecycle.OPEN)
             return storage;
-        return new UniversalEnergyWrapper(new FabricEnergyStorage(storage));
+        return new UniversalEnergyWrapper(FabricEnergyStorage.of(storage));
     }
 
     private FabricTransactionHelper() {

@@ -40,7 +40,7 @@ public class FluidEntityHolder implements NoProviderEntityCapabilityHolder<Unive
         entityApiLookup.registerForType((entity1, context) -> {
             if (entity1 instanceof FluidProvider.ENTITY fluidItem) {
                 UniversalFluidStorage fluid = fluidItem.getFluidTank(context);
-                return fluid == null ? null : new FabricFluidStorage(fluid);
+                return fluid == null ? null : FabricFluidStorage.of(fluid);
             }
             return null;
         }, entity.get());
