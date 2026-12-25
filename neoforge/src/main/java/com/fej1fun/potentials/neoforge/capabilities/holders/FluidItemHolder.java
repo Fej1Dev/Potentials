@@ -1,6 +1,6 @@
 package com.fej1fun.potentials.neoforge.capabilities.holders;
 
-import com.fej1fun.potentials.capabilities.types.NoProviderFluidItemCapabilityHolder;
+import com.fej1fun.potentials.capabilities.types.NoProviderItemCapabilityHolder;
 import com.fej1fun.potentials.fluid.UniversalFluidItemStorage;
 import com.fej1fun.potentials.neoforge.capabilities.Registerable;
 import com.fej1fun.potentials.neoforge.fluid.ItemAccessFluidStorage;
@@ -22,7 +22,7 @@ import java.util.HashSet;
 import java.util.Set;
 import java.util.function.Supplier;
 
-public class FluidItemHolder implements NoProviderFluidItemCapabilityHolder<UniversalFluidItemStorage, Void>, Registerable {
+public class FluidItemHolder implements NoProviderItemCapabilityHolder<UniversalFluidItemStorage, Void>, Registerable {
     public static final FluidItemHolder INSTANCE = new FluidItemHolder();
     private FluidItemHolder() {registerSelf();}
 

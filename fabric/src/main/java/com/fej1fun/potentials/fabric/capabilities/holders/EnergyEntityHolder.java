@@ -5,15 +5,14 @@ import com.fej1fun.potentials.capabilities.types.NoProviderEntityCapabilityHolde
 import com.fej1fun.potentials.energy.UniversalEnergyStorage;
 import com.fej1fun.potentials.fabric.energy.FabricEnergyStorage;
 import com.fej1fun.potentials.fabric.energy.UniversalEnergyWrapper;
-import com.fej1fun.potentials.providers.EnergyProvider;
 import com.fej1fun.potentials.fabric.utils.FabricTransactionHelper;
+import com.fej1fun.potentials.providers.EnergyProvider;
 import net.fabricmc.fabric.api.lookup.v1.entity.EntityApiLookup;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import org.jetbrains.annotations.Nullable;
-import org.jetbrains.annotations.UnknownNullability;
 import team.reborn.energy.api.EnergyStorage;
 
 import java.util.function.Supplier;
