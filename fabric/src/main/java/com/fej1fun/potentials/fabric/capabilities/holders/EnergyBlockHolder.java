@@ -4,8 +4,8 @@ import com.fej1fun.potentials.capabilities.types.NoProviderBlockCapabilityHolder
 import com.fej1fun.potentials.energy.UniversalEnergyStorage;
 import com.fej1fun.potentials.fabric.energy.FabricEnergyStorage;
 import com.fej1fun.potentials.fabric.energy.UniversalEnergyWrapper;
-import com.fej1fun.potentials.providers.EnergyProvider;
 import com.fej1fun.potentials.fabric.utils.FabricTransactionHelper;
+import com.fej1fun.potentials.providers.EnergyProvider;
 import net.fabricmc.fabric.api.lookup.v1.block.BlockApiLookup;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
