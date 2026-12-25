@@ -1,6 +1,6 @@
 package com.fej1fun.potentials.fabric.capabilities.holders;
 
-import com.fej1fun.potentials.capabilities.types.NoProviderFluidItemCapabilityHolder;
+import com.fej1fun.potentials.capabilities.types.NoProviderItemCapabilityHolder;
 import com.fej1fun.potentials.fabric.fluid.ContainerItemFluidStorage;
 import com.fej1fun.potentials.fabric.fluid.FabricFluidItemStorage;
 import com.fej1fun.potentials.fabric.fluid.UniversalFluidItemVariantStorage;
@@ -15,11 +15,10 @@ import net.fabricmc.fabric.api.transfer.v1.storage.Storage;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.Block;
 
 import java.util.function.Supplier;
 
-public class FluidItemHolder implements NoProviderFluidItemCapabilityHolder<UniversalFluidItemStorage, Void> {
+public class FluidItemHolder implements NoProviderItemCapabilityHolder<UniversalFluidItemStorage, Void> {
     public static final FluidItemHolder INSTANCE = new FluidItemHolder();
     private final ItemApiLookup<Storage<FluidVariant>, ContainerItemContext> itemApiLookup = FluidStorage.ITEM;
 
