@@ -2,7 +2,6 @@ package com.fej1fun.potentials.platform;
 
 import com.fej1fun.potentials.capabilities.types.NoProviderBlockCapabilityHolder;
 import com.fej1fun.potentials.capabilities.types.NoProviderEntityCapabilityHolder;
-import com.fej1fun.potentials.capabilities.types.NoProviderFluidItemCapabilityHolder;
 import com.fej1fun.potentials.capabilities.types.NoProviderItemCapabilityHolder;
 import com.fej1fun.potentials.energy.UniversalEnergyStorage;
 import com.fej1fun.potentials.fluid.UniversalFluidItemStorage;
@@ -40,7 +39,7 @@ public class CapabilitiesHelper {
         throw new NotImplementedException();
     }
     @ExpectPlatform
-    public static NoProviderFluidItemCapabilityHolder<UniversalFluidItemStorage, Void> getFluidItemCapability() {
+    public static NoProviderItemCapabilityHolder<UniversalFluidItemStorage, Void> getFluidItemCapability() {
         throw new NotImplementedException();
     }
 }
